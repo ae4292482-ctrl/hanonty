@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ذكرياتنا الجميلة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #d63384; --secondary: #f8d7da; --text: #2d3436; --white: #ffffff; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+        body { background-color: #fff0f5; color: var(--text); }
+        nav { position: fixed; top: 0; width: 100%; background: rgba(255, 255, 255, 0.95); padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; z-index: 1000; box-shadow: 0 2px 15px rgba(0,0,0,0.05); }
+        .logo { font-size: 1.5rem; font-weight: 900; color: var(--primary); cursor: pointer; }
+        .nav-links { display: flex; gap: 30px; }
+        .nav-btn { background: none; border: none; font-size: 1rem; font-weight: 700; color: var(--text); cursor: pointer; transition: 0.3s; text-decoration: none; color: inherit; }
+        .nav-btn:hover { color: var(--primary); }
+        .container { padding: 100px 10%; min-height: 100vh; }
+        h2 { text-align: center; color: var(--primary); margin-bottom: 30px; font-size: 2.5rem; }
+        .story { text-align: center; margin-bottom: 50px; font-size: 1.2rem; line-height: 1.8; color: #555; }
+        .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .photo-card { background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.1); transition: 0.3s; }
+        .photo-card:hover { transform: translateY(-10px); }
+        .photo-card img { width: 100%; height: 300px; object-fit: cover; }
+        .caption { padding: 15px; text-align: center; font-weight: bold; color: var(--primary); }
+        .music-player { position: fixed; bottom: 20px; left: 20px; background: white; padding: 10px; border-radius: 50px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); z-index: 1000; display: flex; align-items: center; gap: 10px; }
+        .music-btn { background: var(--primary); color: white; border: none; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; }
+        @media (max-width: 768px) { .nav-links { gap: 15px; } .container { padding: 100px 5%; } }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo" onclick="location.href='index.html'">❤️ حبيبتي</div>
+        <div class="nav-links">
+            <a href="index.html" class="nav-btn">الرئيسية</a>
+            <a href="memories.html" class="nav-btn">ذكرياتنا</a>
+            <a href="feelings.html" class="nav-btn">مشاعري</a>
+            <a href="ideas.html" class="nav-btn">أفكارنا</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h2>قصتنا الجميلة</h2>
+        <p class="story">
+            من أول نظرة حتى الآن، كل لحظة معك كانت سحرية. هذه بعض اللحظات التي لا أنساها أبداً، 
+            كل صورة تحمل قصة، وكل قصة تحمل ذكرى لابتسامتك.
+        </p>
+        <div class="gallery">
+            <!-- استبدل الروابط بصورك الخاصة -->
+            <div class="photo-card">
+                <img src="photo/IMG-20260228-WA0012.jpg" alt="صورة 1">
+                <div class="caption">أول مرة التقينا فيها</div>
+            </div>
+            <div class="photo-card">
+                <img src="photo/IMG-20260306-WA0012.jpg" alt="صورة 2">
+                <div class="caption">فاكرة ده لما كنتي مدايقه و طلعتي عيني لما خليتك تضحكي</div>
+            </div>
+            <div class="photo-card">
+                <img src="photo/IMG-20260306-WA0013.jpg" alt="صورة 3">
+                <div class="caption">و ده لما كنا مع بعض و كنتي مرتاحة </div>
+            </div>
+            <div class="photo-card">
+                <img src="photo/IMG-20260306-WA0014.jpg" alt="صورة 3">
+                <div class="caption">ده نفس اليوم برضوا اللي كنتي مدايقة فيه مش هنساه و الله</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="music-player">
+        <button class="music-btn" onclick="toggleMusic()">▶</button>
+        <audio id="bgMusic" loop>
+            <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <script>
+        function toggleMusic() {
+            var audio = document.getElementById("bgMusic");
+            if (audio.paused) { audio.play(); document.querySelector('.music-btn').innerText = "❚❚"; }
+            else { audio.pause(); document.querySelector('.music-btn').innerText = "▶"; }
+        }
+    </script>
+</body>
+</html>
